@@ -18,6 +18,11 @@ class TaskProvider extends ChangeNotifier {
     return _tasks.where((task) => _isSameDate(task.date, date)).toList();
   }
 
+  void addTask(Task task) {
+    _tasks.add(task);
+    notifyListeners();
+  }
+
   bool _isSameDate(DateTime a, DateTime b) {
     return a.year == b.year && a.month == b.month && a.day == b.day;
   }
