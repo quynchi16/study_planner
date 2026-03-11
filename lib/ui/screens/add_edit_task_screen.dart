@@ -4,7 +4,9 @@ import 'package:study_planner/models/task.dart';
 import 'package:study_planner/provider/task_provider.dart';
 
 class AddEditTaskScreen extends StatefulWidget {
-  const AddEditTaskScreen({super.key});
+  const AddEditTaskScreen({super.key, this.initialTask});
+
+  final Task? initialTask;
 
   @override
   State<AddEditTaskScreen> createState() => _AddEditTaskScreenState();
@@ -13,6 +15,14 @@ class AddEditTaskScreen extends StatefulWidget {
 class _AddEditTaskScreenState extends State<AddEditTaskScreen> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   final TextEditingController _titleController = TextEditingController();
+
+  bool get _isEditMode => widget.initialTask != null;
+
+  @override
+  void initState() {
+    super.initState();
+    _titleController.text = widget.initialTask?.title ?? '';
+  }
 
   @override
   void dispose() {
@@ -28,29 +38,37 @@ class _AddEditTaskScreenState extends State<AddEditTaskScreen> {
     final TaskProvider taskProvider = context.read<TaskProvider>();
     final DateTime now = DateTime.now();
 
-    final Task newTask = Task(
-      id: now.microsecondsSinceEpoch.toString(),
-      title: _titleController.text.trim(),
-      note: null,
-      date: taskProvider.selectedDate,
-      startTime: TimeOfDay.now(),
-      durationMinutes: 60,
-      priority: 2,
-      isDone: false,
-      subject: null,
-      tags: const <String>[],
-      createdAt: now,
-      updatedAt: now,
-    );
+    if (_isEditMode) {
+      final Task updatedTask = widget.initialTask!.copyWith(
+        title: _titleController.text.trim(),
+        updatedAt: now,
+      );
+      taskProvider.updateTask(updatedTask);
+    } else {
+      final Task newTask = Task(
+        id: now.microsecondsSinceEpoch.toString(),
+        title: _titleController.text.trim(),
+        note: null,
+        date: taskProvider.selectedDate,
+        startTime: TimeOfDay.now(),
+        durationMinutes: 60,
+        priority: 2,
+        isDone: false,
+        subject: null,
+        tags: const <String>[],
+        createdAt: now,
+        updatedAt: now,
+      );
+      taskProvider.addTask(newTask);
+    }
 
-    taskProvider.addTask(newTask);
     Navigator.of(context).pop();
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Add Task')),
+      appBar: AppBar(title: Text(_isEditMode ? 'Edit Task' : 'Add Task')),
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(16),
@@ -73,7 +91,7 @@ class _AddEditTaskScreenState extends State<AddEditTaskScreen> {
                 const SizedBox(height: 16),
                 ElevatedButton(
                   onPressed: () => _saveTask(context),
-                  child: const Text('Save'),
+                  child: Text(_isEditMode ? 'Update' : 'Save'),
                 ),
               ],
             ),
