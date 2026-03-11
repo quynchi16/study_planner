@@ -5,9 +5,12 @@ class AddEditTaskScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
-      body: SafeArea(
-        child: Center(child: Icon(Icons.edit_note_outlined, size: 48)),
+    return Scaffold(
+      appBar: AppBar(title: const Text('Add Task')),
+      body: const SafeArea(
+        child: Center(
+          child: Icon(Icons.edit_note_outlined, size: 48),
+        ),
       ),
     );
   }
