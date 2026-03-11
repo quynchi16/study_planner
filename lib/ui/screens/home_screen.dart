@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:study_planner/provider/task_provider.dart';
+import 'package:study_planner/ui/screens/add_edit_task_screen.dart';
 import 'package:study_planner/ui/widgets/task_card.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -12,6 +13,16 @@ class HomeScreen extends StatelessWidget {
     final tasks = taskProvider.tasksByDate(taskProvider.selectedDate);
 
     return Scaffold(
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {
+          Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (BuildContext context) => const AddEditTaskScreen(),
+            ),
+          );
+        },
+        child: const Icon(Icons.add),
+      ),
       body: SafeArea(
         child: tasks.isEmpty
             ? const Center(child: Icon(Icons.event_note_outlined, size: 48))
