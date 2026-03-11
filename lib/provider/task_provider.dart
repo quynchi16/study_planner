@@ -23,6 +23,16 @@ class TaskProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  void updateTask(Task task) {
+    final int index = _tasks.indexWhere((currentTask) => currentTask.id == task.id);
+    if (index == -1) {
+      return;
+    }
+
+    _tasks[index] = task.copyWith(updatedAt: DateTime.now());
+    notifyListeners();
+  }
+
   bool _isSameDate(DateTime a, DateTime b) {
     return a.year == b.year && a.month == b.month && a.day == b.day;
   }
