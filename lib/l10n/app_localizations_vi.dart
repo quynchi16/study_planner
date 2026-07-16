@@ -212,7 +212,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get aboutGithubLabel => 'GitHub';
 
   @override
-  String get aboutGithubValue => 'N/A';
+  String get aboutGithubValue => 'https://github.com/quynchi16/LTTBDD_nhom4_study_planner';
 
   @override
   String get aboutDescriptionLabel => 'Mô tả dự án';

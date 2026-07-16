@@ -64,7 +64,7 @@
   "aboutVersionLabel": "Version",
   "aboutVersionValue": "1.0.0",
   "aboutGithubLabel": "GitHub",
-  "aboutGithubValue": "N/A",
+  "aboutGithubValue": "https://github.com/quynchi16/LTTBDD_nhom4_study_planner",
   "aboutDescriptionLabel": "Project description",
   "aboutDescriptionValue": "Study Planner is a Flutter application designed to help students efficiently manage their study schedules and academic tasks. The app works completely offline, allowing users to create and track tasks, organize and search their activities, and view schedules by day or week. It also provides study progress tracking and supports English–Vietnamese language switching. Data is stored locally on the device using shared_preferences combined with JSON serialization, while Provider is used for state management to ensure a simple, lightweight, and maintainable architecture."
 }

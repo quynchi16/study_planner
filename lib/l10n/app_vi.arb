@@ -64,7 +64,7 @@
   "aboutVersionLabel": "Phiên bản",
   "aboutVersionValue": "1.0.0",
   "aboutGithubLabel": "GitHub",
-  "aboutGithubValue": "N/A",
+  "aboutGithubValue": "https://github.com/quynchi16/LTTBDD_nhom4_study_planner",
   "aboutDescriptionLabel": "Mô tả dự án",
   "aboutDescriptionValue": "Study Planner là ứng dụng Flutter giúp sinh viên quản lý lịch học và nhiệm vụ học tập một cách hiệu quả. Ứng dụng hoạt động hoàn toàn offline, hỗ trợ tạo và theo dõi task, sắp xếp và tìm kiếm công việc, xem lịch theo ngày/tuần, thống kê tiến độ học tập và chuyển đổi ngôn ngữ Anh – Việt. Dữ liệu được lưu trữ cục bộ trên thiết bị bằng shared_preferences kết hợp JSON serialization, với Provider được sử dụng để quản lý trạng thái."
 }
